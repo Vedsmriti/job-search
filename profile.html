@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Profile</h2>
+      <ul>
+        <li class="active">Edit Profile</li>
+        <li>Language</li>
+        <li>Notifications</li>
+        <li>Payments</li>
+        <li>Taxes</li>
+        <li>Sessions</li>
+        <li class="danger">Delete Account</li>
+      </ul>
+    </aside>
+
+    <!-- Main Panel -->
+    <main class="profile-panel">
+      <h2>Edit Profile</h2>
+
+      <!-- Profile Photo -->
+      <div class="photo-section">
+        <img id="profile-pic" src="default-avatar.png" alt="Profile Photo" />
+        <input type="file" id="photo-upload" accept="image/png, image/jpeg" />
+        <small>At least 800x800 px recommended. JPG or PNG is allowed.</small>
+      </div>
+
+      <!-- Form -->
+      <form id="profile-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="pname" placeholder="Ronald Richards" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="pemail" placeholder="RonaldRich@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="pphone" placeholder="(219) 555-0114" required />
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="plocation" placeholder="California" required />
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="pbio" rows="4" placeholder="Tell us about yourself..." required></textarea>
+        </div>
+        <button type="submit" class="btn-accent">Save Changes</button>
+      </form>
+
+      <!-- Progress Tracker -->
+      <div class="progress-card">
+        <h3>Complete Your Profile</h3>
+        <div class="progress-circle">
+          <span id="progress-value">0%</span>
+        </div>
+        <ul>
+          <li>✔ Setup account</li>
+          <li>✔ Upload your photo</li>
+          <li>✔ Personal info</li>
+          <li>✔ Location</li>
+          <li>✔ Biography</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>
+
+
+
+
+

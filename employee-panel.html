@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Panel</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dashboard">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="nav-left">
+        <a href="index.html" class="logo">Get Hired</a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="job.html">Find Jobs</a>
+          <a href="dashboard.html">dashboard</a>
+          
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a href="#" class="btn-accent">My Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Employee Panel Section -->
+  <section class="panel-section">
+    <div class="container">
+      <h2>Employee Panel</h2>
+      <p class="panel-intro">View your saved profile and jobs you’ve applied for.</p>
+
+      <!-- Profile -->
+      <div id="profile-display" class="panel-card"></div>
+      <button id="delete-profile" class="btn-accent danger">Delete Profile</button>
+
+      <!-- Applied Jobs -->
+      <h3>Applied Jobs</h3>
+      <div id="applied-jobs" class="panel-cards"></div>
+    </div>
+  </section>
+
+ 
+  <script>
+    const profile = JSON.parse(localStorage.getItem("userProfile"));
+    const applications = JSON.parse(localStorage.getItem("jobApplications")) || [];
+
+    const profileContainer = document.getElementById("profile-display");
+    if (profile) {
+      profileContainer.innerHTML = `
+        <h3>Your Profile</h3>
+        <p><strong>Name:</strong> ${profile.name}</p>
+        <p><strong>Email:</strong> ${profile.email}</p>
+        <p><strong>Phone:</strong> ${profile.phone}</p>
+        <p><strong>Location:</strong> ${profile.location}</p>
+        <p><strong>Bio:</strong> ${profile.bio}</p>
+      `;
+    } else {
+      profileContainer.innerHTML = "<p>No profile saved.</p>";
+    }
+
+    document.getElementById("delete-profile").addEventListener("click", () => {
+      if (confirm("Are you sure you want to delete your profile?")) {
+        localStorage.removeItem("userProfile");
+        profileContainer.innerHTML = "<p>Profile deleted.</p>";
+      }
+    });
+
+    const appliedContainer = document.getElementById("applied-jobs");
+    if (applications.length === 0) {
+      appliedContainer.innerHTML = "<p>No jobs applied yet.</p>";
+    } else {
+      applications.forEach(app => {
+        appliedContainer.innerHTML += `
+          <div class="panel-card">
+            <h3>${app.jobTitle}</h3>
+            <p><strong>Company:</strong> ${app.company}</p>
+            <p><strong>Location:</strong> ${app.location}</p>
+            <p><strong>Type:</strong> ${app.type}</p>
+            <p><strong>Experience:</strong> ${app.experience}</p>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>
+

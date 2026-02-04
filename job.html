@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+  <div class="container header-flex">
+    <div class="nav-left">
+      <a href="#" class="logo">Get Hired</a>
+      <nav class="main-nav">
+        <a href="index.html" >Home</a>
+        <a href="job.html"class="active">Find Jobs</a>
+        <a href="dashboard.html">Candidates</a>
+        </nav>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn-accent">Profile</a>
+    </div>
+  </div>
+</header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h2>Looking for a career change?</h2>
+        <p>Browse our job listings now! Talents agencies and employers from across the globe use Jobbe to find the best talent. Sign up and start your journey today.</p>
+        <button class="btn-accent">Find a Job</button>
+        <p class="member-count">58012+ Member Active</p>
+      </div>
+      <div class="hero-image">
+        <img src="team.png.png" alt="Professional Person">
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Job Listing Section -->
+  <section class="job-listing">
+    <div class="container">
+      <h2>Latest Job Listings</h2>
+
+      <!-- Search & Filters -->
+      <div class="job-search">
+        <input type="text" id="search-keyword" placeholder="Search jobs by keyword..." />
+        <select id="filter-jobtype">
+          <option value="">All Job Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Remote">Remote</option>
+          <option value="Contract">Contract</option>
+        </select>
+        <select id="filter-experience">
+          <option value="">All Experience Levels</option>
+          <option value="Fresher">Fresher</option>
+          <option value="1-3 years">1-3 years</option>
+          <option value="3-5 years">3-5 years</option>
+          <option value="5+ years">5+ years</option>
+        </select>
+        <button class="btn-accent" id="search-btn">Search</button>
+      </div>
+
+      <!-- Job Cards -->
+      <div id="job-cards" class="job-cards">
+        <!-- Jobs will be injected here dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form Modal -->
+  <div id="apply-modal" class="modal">
+    <div class="modal-content">
+      <span id="close-modal" class="close">&times;</span>
+      <h3>Apply for Job</h3>
+      <form id="apply-form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="resume">Resume Link</label>
+        <input type="url" id="resume" placeholder="https://example.com/resume" required>
+
+        <button type="submit" class="btn-accent">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Job Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
